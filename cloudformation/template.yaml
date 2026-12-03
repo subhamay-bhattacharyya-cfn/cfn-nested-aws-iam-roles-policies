@@ -12,6 +12,7 @@ Metadata:
           - Environment
           - AssumeRolePrincipal
           - CiSuffix
+          - RoleDescription
       - Label:
           default: "Data Pipeline Permissions"
         Parameters:
@@ -122,6 +123,13 @@ Parameters:
     Type: String
     Default: ''
     Description: Optional suffix for CI/CD deployments (e.g., for unique role identification in testing)
+
+  RoleDescription:
+    Type: String
+    Default: ''
+    MaxLength: 1000
+    AllowedPattern: '^[ -~]*$'
+    Description: Optional description for the IAM role (printable ASCII, max 1000 characters). Leave empty to use the default description
 
   # Data Pipeline Policies
   EnableS3ReadOnlyPolicy:
@@ -476,6 +484,7 @@ Parameters:
 
 Conditions:
   HasCiSuffix: !Not [!Equals [!Ref CiSuffix, '']]
+  HasRoleDescription: !Not [!Equals [!Ref RoleDescription, '']]
   HasLambdaFunctionName: !Not [!Equals [!Ref LambdaFunctionName, '']]
 
   # Data Pipeline
@@ -552,7 +561,10 @@ Resources:
             Principal:
               Service: !Ref AssumeRolePrincipal
             Action: sts:AssumeRole
-      Description: !Sub 'Parameterized IAM role for ${Environment} environment - permissions controlled via parameters'
+      Description: !If
+        - HasRoleDescription
+        - !Ref RoleDescription
+        - !Sub 'Parameterized IAM role for ${Environment} environment - permissions controlled via parameters'
       MaxSessionDuration: 3600
       # AgentCore already attaches AmazonBedrockFullAccess, so the Bedrock-only
       # branch is used only when AgentCore is off; this avoids a duplicate attachment.

@@ -69,6 +69,7 @@ When `EnableBedrockAgentCorePolicy` is `true`, the role also attaches these AWS 
 | `Environment` | String | `devl` | Environment for tagging and naming (`devl`, `test`, `prod`) |
 | `AssumeRolePrincipal` | String | `lambda.amazonaws.com` | AWS service principal that can assume this role |
 | `CiSuffix` | String | `""` | Optional CI suffix for unique role identification |
+| `RoleDescription` | String | `""` | Optional IAM role description (printable ASCII, max 1000 characters). When empty, the default description is used |
 
 ### Feature Enable/Disable Flags
 
