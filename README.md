@@ -1,19 +1,21 @@
 # CloudFormation Nested Stack Template : IAM Role with attached Managed and Inline policies
 
 <!-- Row 1: Status - Most Important -->
-[![Release](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/actions/workflows/release.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/commits)
+[![Release](https://img.shields.io/github/v/release/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies?label=Release)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/releases)&nbsp;[![Release Workflow](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/actions/workflows/ci.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/actions/workflows/ci.yaml)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/commits)
 
 <!-- Row 2: Code Quality -->
-[![Top Language](https://img.shields.io/github/languages/top/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/commits)
+[![Top Language](https://img.shields.io/badge/Languages-YAML-blue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/commits)
 
 <!-- Row 3: Tech Stack -->
-[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazon&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
+[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazonaws&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
 
 <!-- Row 4: Repository Info -->
-[![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/releases)
+[![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/releases)
 
 <!-- Row 5: Custom Metrics -->
-[![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/f55f73ac88992d4bd5c9835ee5fd70b6/raw/aws-vpc-cloudformation-fundamentals.json)](https://gist.github.com/subhamay-bhattacharyya/f55f73ac88992d4bd5c9835ee5fd70b6)
+[![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/980926eb5c5a1bf6d2b0da07702ff39d/raw/cfn-nested-aws-iam-roles-policies.json)](https://gist.github.com/subhamay-bhattacharyya/980926eb5c5a1bf6d2b0da07702ff39d)
+
+---
 
 This repository contains a reusable nested CloudFormation template that creates an IAM role with conditionally attached managed policies for common AWS use cases.
 
@@ -34,8 +36,9 @@ cloudformation/
 
 - ✅ Role naming with project prefix, environment, and region: `{ProjectName}-{RoleName}-{Environment}-{Region}`
 - ✅ Optional CI suffix appended to the role name for unique identification in testing
+- ✅ Optional `RoleDescription` for the role; when empty, the default description is used
 - ✅ Configurable assume role principal (Lambda, EC2, ECS, Step Functions, Glue, CodeBuild, SSM, EventBridge, Data Pipeline, Bedrock AgentCore)
-- ✅ Each policy is a separate `AWS::IAM::ManagedPolicy` with a fixed, descriptive name (for example `S3ReadOnly`, `SSMParameterRead`)
+- ✅ Each policy is a separate `AWS::IAM::ManagedPolicy` with a descriptive name plus a stack-specific suffix (for example `S3ReadOnly-3f9a1c2e`, `SSMParameterRead-3f9a1c2e`)
 - ✅ Enable or disable each policy individually with a `true`/`false` parameter
 - ✅ Resource ARN parameters for fine-grained scoping of every policy
 - ✅ CloudFormation exports for cross-stack references
@@ -44,7 +47,7 @@ cloudformation/
 
 - **Data Pipeline:** S3 (read-only, write-only, read-write), Kinesis, DynamoDB (read-only, read-write), Glue, Athena
 - **AI/ML Services:** Textract, Polly, Lex, Rekognition
-- **Bedrock:** RAG access (knowledge base retrieve, embedding model invoke, OpenSearch Serverless) and AgentCore access
+- **Bedrock:** RAG access (knowledge base retrieve, embedding model invoke, OpenSearch Serverless), AgentCore access, and the AWS managed `AmazonBedrockFullAccess` policy
 - **Parameter Store:** SSM Parameter Store read access under the project path
 - **Compute & Orchestration:** Lambda invocation, Lambda basic execution, Step Functions, ECS, CodeBuild
 - **Integration & Messaging:** SQS, SNS, SES, EventBridge, API Gateway logging
@@ -57,6 +60,8 @@ When `EnableBedrockAgentCorePolicy` is `true`, the role also attaches these AWS 
 - `BedrockAgentCoreFullAccess`
 - `CloudWatchLogsFullAccess`
 - `AmazonEC2ContainerRegistryReadOnly`
+
+When `EnableBedrockPolicy` is `true` and `EnableBedrockAgentCorePolicy` is `false`, the role attaches `AmazonBedrockFullAccess` only.
 
 ## Parameters
 
@@ -138,7 +143,7 @@ All flags accept `'true'` or `'false'` and default to `'false'`.
 | `DynamoDBTableArn` | `arn:aws:dynamodb:*:*:table/*` | DynamoDB table ARN pattern |
 | `GlueJobArn`, `GlueCatalogArn`, `GlueDatabaseArn`, `GlueTableArn` | Glue patterns | Glue resource ARN patterns |
 | `AthenaWorkgroupArn`, `AthenaQueryResultsArn` | Athena patterns | Athena resource ARN patterns |
-| `TextractPolicy`, `PollyPolicy`, `LexPolicy`, `RekognitionPolicy` | `Resource: '*'` | Not configurable; these services use `*` |
+| Textract, Polly, Lex, Rekognition (no parameter) | `Resource: '*'` | Not configurable; these services use `*` |
 | `BedrockKnowledgeBaseArn` | `arn:aws:bedrock:*:*:knowledge-base/*` | Bedrock knowledge base ARN pattern |
 | `BedrockEmbeddingModelArn` | Titan Embed Text v2 in `us-east-1` | Embedding model used by the knowledge base |
 | `KnowledgeBaseCollectionArn` | `arn:aws:aoss:*:*:collection/*` | OpenSearch Serverless collection ARN pattern |
@@ -228,6 +233,7 @@ aws cloudformation create-stack \
   --parameters \
     ParameterKey=ProjectName,ParameterValue=myproject \
     ParameterKey=RoleName,ParameterValue=config-reader \
+    ParameterKey=RoleDescription,ParameterValue="Reads myproject configuration from SSM Parameter Store" \
     ParameterKey=Environment,ParameterValue=devl \
     ParameterKey=AssumeRolePrincipal,ParameterValue=lambda.amazonaws.com \
     ParameterKey=EnableSSMParameterPolicy,ParameterValue=true \
@@ -321,6 +327,7 @@ Example: `myproject-lambda-executor-devl-us-east-1-pipeline-12345`
 - ✅ Principle of least privilege with conditional managed policies
 - ✅ Parameterized role naming with project prefix, environment, and region
 - ✅ Optional CI suffix support for unique role identification in testing
+- ✅ Optional role description, with the original default kept when unset
 - ✅ Resource ARN parameters for fine-grained access control
 - ✅ CloudFormation exports for cross-stack references
 - ✅ Organized policy categories (data pipeline, AI/ML, Bedrock, Parameter Store, compute, messaging, security, observability)

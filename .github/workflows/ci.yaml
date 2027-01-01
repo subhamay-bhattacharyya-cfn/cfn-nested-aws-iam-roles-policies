@@ -1,10 +1,11 @@
 name: CI Build Workflow
-description: CI Build Workflow for CloudFormation IAM Role Inline Policies run by {{ github.actor }}
+description: CI Build Workflow for IAM Roles and Policies by {{ github.actor }}
 
 on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - feature/**
       - bug/**
     paths:

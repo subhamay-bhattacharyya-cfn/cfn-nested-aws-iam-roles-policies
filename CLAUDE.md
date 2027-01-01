@@ -11,6 +11,7 @@ This is a **CloudFormation template repository** that provides a reusable nested
 - Nested CloudFormation template (referenced via `TemplateURL`)
 - One IAM role plus one `AWS::IAM::ManagedPolicy` per capability, each enabled by a `true`/`false` parameter
 - Parameterized role naming with project, role, environment, region, and optional CI suffix
+- Optional role description (`RoleDescription`); when empty, the default description is used
 - Automated semantic versioning and releases
 - AWS OIDC authentication for CI/CD deployments
 
@@ -125,6 +126,7 @@ Resource ARNs come from `*Arn` parameters with wildcard defaults, or from `!Sub`
 - `Environment` (`devl`, `test`, `prod`): Environment label for naming and tags
 - `AssumeRolePrincipal`: Service allowed to assume the role
 - `CiSuffix`: Optional suffix for unique CI/CD deployments
+- `RoleDescription`: Optional role description (printable ASCII, max 1000 characters); empty keeps the default description
 - `Enable*Policy` flags and `*Arn` resource pattern parameters
 
 **Key outputs:**
@@ -135,6 +137,7 @@ Resource ARNs come from `*Arn` parameters with wildcard defaults, or from `!Sub`
 **Behavior notes:**
 
 - Template is `CAPABILITY_NAMED_IAM` because it creates named IAM resources
+- `RoleDescription` feeds the role's `Description` through the `HasRoleDescription` condition; the fallback is `Parameterized IAM role for ${Environment} environment - permissions controlled via parameters`
 - Parameter groups in `Metadata` must list every `Enable*` parameter, or it will not appear in the console grouping
 
 ### `cloudformation/parameters.json`
