@@ -1,247 +1,337 @@
-# CloudFormation S3 Template Repository
+# CloudFormation Nested Stack Template : IAM Role with attached Managed and Inline policies
 
 <!-- Row 1: Status - Most Important -->
-[![Release](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/actions/workflows/release.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/commits)
+[![Release](https://img.shields.io/github/v/release/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies?label=Release)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/releases)&nbsp;[![Release Workflow](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/actions/workflows/ci.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/actions/workflows/ci.yaml)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/commits)
 
 <!-- Row 2: Code Quality -->
-[![Top Language](https://img.shields.io/github/languages/top/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/commits)
+[![Top Language](https://img.shields.io/badge/Languages-YAML-blue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/commits)
 
 <!-- Row 3: Tech Stack -->
-[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazon&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
+[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazonaws&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
 
 <!-- Row 4: Repository Info -->
-[![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/releases)
+[![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-iam-roles-policies/releases)
 
 <!-- Row 5: Custom Metrics -->
-[![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/f55f73ac88992d4bd5c9835ee5fd70b6/raw/aws-vpc-cloudformation-fundamentals.json)](https://gist.github.com/subhamay-bhattacharyya/f55f73ac88992d4bd5c9835ee5fd70b6)
+[![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/980926eb5c5a1bf6d2b0da07702ff39d/raw/cfn-nested-aws-iam-roles-policies.json)](https://gist.github.com/subhamay-bhattacharyya/980926eb5c5a1bf6d2b0da07702ff39d)
 
-This repository contains nested CloudFormation templates for deploying S3 buckets with security best practices and optional policy enforcement.
+---
+
+This repository contains a reusable nested CloudFormation template that creates an IAM role with conditionally attached managed policies for common AWS use cases.
 
 ## Overview
 
-This is a **nested stack template** designed to be invoked from a parent/root CloudFormation stack. Templates are stored in this repository and should be uploaded to an S3 bucket for reference by parent stacks.
+The template is designed to be invoked from a parent/root CloudFormation stack. It is modular and parameterized, and follows AWS best practices for least privilege, naming, and tagging. Upload the template to an S3 bucket so parent stacks can reference it by `TemplateURL`.
 
-## Template Files
+## Repository Layout
 
-### CloudFormation Templates
-
-- **`templates/s3-bucket.yaml`** — Nested template for S3 bucket creation (versioning, public access blocking)
-- **`templates/s3-bucket-policy.yaml`** — Optional nested template for S3 bucket policy (encryption enforcement, secure transport)
-
-### Parameter Files
-
-- **`parameters/parameters.json`** — Parameter values for development environment
+```text
+cloudformation/
+├── template.yaml        # IAM role with conditional managed policies
+├── parameters.json      # Parameter values for deployment
+└── stack-config.json    # Stack name plus template and parameter file paths
+```
 
 ## Template Features
 
-### S3 Bucket Template (s3-bucket.yaml)
+- ✅ Role naming with project prefix, environment, and region: `{ProjectName}-{RoleName}-{Environment}-{Region}`
+- ✅ Optional CI suffix appended to the role name for unique identification in testing
+- ✅ Optional `RoleDescription` for the role; when empty, the default description is used
+- ✅ Configurable assume role principal (Lambda, EC2, ECS, Step Functions, Glue, CodeBuild, SSM, EventBridge, Data Pipeline, Bedrock AgentCore)
+- ✅ Each policy is a separate `AWS::IAM::ManagedPolicy` with a descriptive name plus a stack-specific suffix (for example `S3ReadOnly-3f9a1c2e`, `SSMParameterRead-3f9a1c2e`)
+- ✅ Enable or disable each policy individually with a `true`/`false` parameter
+- ✅ Resource ARN parameters for fine-grained scoping of every policy
+- ✅ CloudFormation exports for cross-stack references
 
-- ✅ Versioning enabled by default
-- ✅ Public Access Blocking
-- ✅ Smart bucket naming (project prefix, account ID, environment, region)
-- ✅ Optional CI suffix support
+### Policy Categories
 
-### S3 Bucket Policy Template (s3-bucket-policy.yaml)
+- **Data Pipeline:** S3 (read-only, write-only, read-write), Kinesis, DynamoDB (read-only, read-write), Glue, Athena
+- **AI/ML Services:** Textract, Polly, Lex, Rekognition
+- **Bedrock:** RAG access (knowledge base retrieve, embedding model invoke, OpenSearch Serverless), AgentCore access, and the AWS managed `AmazonBedrockFullAccess` policy
+- **Parameter Store:** SSM Parameter Store read access under the project path
+- **Compute & Orchestration:** Lambda invocation, Lambda basic execution, Step Functions, ECS, CodeBuild
+- **Integration & Messaging:** SQS, SNS, SES, EventBridge, API Gateway logging
+- **Security & Observability:** Secrets Manager, CloudWatch Logs and metrics, X-Ray, CloudTrail
+- **Advanced:** Cross-account role assumption, KMS, resource tagging
 
-- ✅ Encryption enforcement on uploads
-- ✅ Secure transport enforcement (HTTPS only)
-- ✅ Optional/conditional policy rules
+When `EnableBedrockAgentCorePolicy` is `true`, the role also attaches these AWS managed policies:
+
+- `AmazonBedrockFullAccess`
+- `BedrockAgentCoreFullAccess`
+- `CloudWatchLogsFullAccess`
+- `AmazonEC2ContainerRegistryReadOnly`
+
+When `EnableBedrockPolicy` is `true` and `EnableBedrockAgentCorePolicy` is `false`, the role attaches `AmazonBedrockFullAccess` only.
 
 ## Parameters
 
-### S3 Bucket Parameters
+### Basic Configuration
 
 | Parameter | Type | Default | Description |
 | ----------- | ------ | --------- | ------------- |
-| `ProjectName` | String | — | Project name to use as bucket prefix (required) |
-| `BucketBaseName` | String | `cfn-bucket` | Base name for S3 bucket |
-| `environment` | String | `devl` | Deployment environment (devl, stag, prod) |
-| `CiSuffix` | String | `""` | Optional CI suffix to append to bucket name |
+| `ProjectName` | String | `cfn-nested` | Project name used as prefix for role naming and as the SSM path (`/{ProjectName}`) |
+| `RoleName` | String | `iam-role` | Name of the IAM role |
+| `Environment` | String | `devl` | Environment for tagging and naming (`devl`, `test`, `prod`) |
+| `AssumeRolePrincipal` | String | `lambda.amazonaws.com` | AWS service principal that can assume this role |
+| `CiSuffix` | String | `""` | Optional CI suffix for unique role identification |
+| `RoleDescription` | String | `""` | Optional IAM role description (printable ASCII, max 1000 characters). When empty, the default description is used |
 
-### S3 Bucket Policy Parameters
+### Feature Enable/Disable Flags
 
-**Generic (Standalone) Mode:**
+All flags accept `'true'` or `'false'` and default to `'false'`.
 
-| Parameter | Type | Description |
-| ----------- | ------ | ------------- |
-| `BucketName` | String | Direct bucket name (use for any bucket) |
+**Data Pipeline:**
 
-**Integrated Mode (with bucket template):**
+- `EnableS3ReadOnlyPolicy` — S3 read-only access
+- `EnableS3WritePolicy` — S3 write-only access
+- `EnableS3ReadWritePolicy` — S3 read-write access
+- `EnableKinesisPolicy` — Kinesis data streams
+- `EnableDynamoDBReadOnlyPolicy` — DynamoDB read-only
+- `EnableDynamoDBReadWritePolicy` — DynamoDB read-write
+- `EnableGluePolicy` — AWS Glue ETL
+- `EnableAthenaPolicy` — Amazon Athena queries
 
-| Parameter | Type | Default | Description |
-| ----------- | ------ | --------- | ------------- |
-| `ProjectName` | String | — | Project name (must match bucket template) |
-| `BucketBaseName` | String | `cfn-bucket` | Base name (must match bucket template) |
-| `environment` | String | `devl` | Environment (must match bucket template) |
-| `CiSuffix` | String | `""` | CI suffix (must match bucket template) |
+**AI/ML Services:**
 
-**Usage:** If `BucketName` is provided (non-empty), it takes precedence. Otherwise, the bucket name is constructed from ProjectName/BucketBaseName/environment/CiSuffix.
+- `EnableTextractPolicy` — Amazon Textract
+- `EnablePollyPolicy` — Amazon Polly
+- `EnableLexPolicy` — Amazon Lex
+- `EnableRekognitionPolicy` — Amazon Rekognition
+- `EnableBedrockRAGAccessPolicy` — Bedrock knowledge base retrieval and embedding model invocation
+- `EnableBedrockAgentCorePolicy` — Bedrock AgentCore runtime, memory, events, and workload identity tokens
+- `EnableBedrockPolicy` — Attaches the AWS managed policy `AmazonBedrockFullAccess` (skipped when `EnableBedrockAgentCorePolicy` is also `true`, since AgentCore already attaches it)
+
+**SSM Parameter Store:**
+
+- `EnableSSMParameterPolicy` — Read parameters under `/{ProjectName}` (`GetParameter`, `GetParameters`, `GetParametersByPath`)
+
+**Compute & Orchestration:**
+
+- `EnableLambdaPolicy` — Lambda function invocation
+- `EnableLambdaBasicExecutionPolicy` — Lambda CloudWatch Logs
+- `EnableStepFunctionsPolicy` — Step Functions
+- `EnableECSPolicy` — ECS task management
+- `EnableCodeBuildPolicy` — CodeBuild
+
+**Integration & Messaging:**
+
+- `EnableSQSPolicy` — SQS queue operations
+- `EnableSNSPolicy` — SNS topic publish
+- `EnableSESPolicy` — Amazon SES
+- `EnableEventBridgePolicy` — EventBridge
+- `EnableAPIGatewayPolicy` — API Gateway logging
+
+**Security & Observability:**
+
+- `EnableSecretsManagerPolicy` — Secrets Manager
+- `EnableCloudWatchPolicy` — CloudWatch Logs and metrics
+- `EnableXRayPolicy` — AWS X-Ray
+- `EnableCloudTrailPolicy` — CloudTrail logs
+
+**Cross-Account & Advanced:**
+
+- `EnableCrossAccountAccess` — Cross-account role assumption (also requires `CrossAccountId`)
+- `EnableKMSPolicy` — KMS key operations
+- `EnableTagging` — Resource tagging
+
+### Resource ARN Parameters
+
+| Parameter | Default | Description |
+| ----------- | --------- | ------------- |
+| `S3BucketArn` | `arn:aws:s3:::test-bucket-us-east-1` | S3 bucket ARN(s) |
+| `KinesisStreamArn` | `arn:aws:kinesis:*:*:stream/*` | Kinesis stream ARN pattern |
+| `DynamoDBTableArn` | `arn:aws:dynamodb:*:*:table/*` | DynamoDB table ARN pattern |
+| `GlueJobArn`, `GlueCatalogArn`, `GlueDatabaseArn`, `GlueTableArn` | Glue patterns | Glue resource ARN patterns |
+| `AthenaWorkgroupArn`, `AthenaQueryResultsArn` | Athena patterns | Athena resource ARN patterns |
+| Textract, Polly, Lex, Rekognition (no parameter) | `Resource: '*'` | Not configurable; these services use `*` |
+| `BedrockKnowledgeBaseArn` | `arn:aws:bedrock:*:*:knowledge-base/*` | Bedrock knowledge base ARN pattern |
+| `BedrockEmbeddingModelArn` | Titan Embed Text v2 in `us-east-1` | Embedding model used by the knowledge base |
+| `KnowledgeBaseCollectionArn` | `arn:aws:aoss:*:*:collection/*` | OpenSearch Serverless collection ARN pattern |
+| `LambdaFunctionArn`, `LambdaBasicExecutionLogGroupArn` | Lambda patterns | Lambda resource ARN patterns |
+| `StepFunctionsStateMachineArn`, `StepFunctionsExecutionArn` | Step Functions patterns | Step Functions resource ARN patterns |
+| `ECSTaskArn`, `ECSTaskDefinitionArn`, `IAMRoleArn` | ECS and IAM patterns | ECS and PassRole target ARN patterns |
+| `CodeBuildProjectArn` | `arn:aws:codebuild:*:*:project/*` | CodeBuild project ARN pattern |
+| `SQSQueueArn`, `SNSTopicArn`, `EventBridgeArn` | Messaging patterns | SQS, SNS, and EventBridge ARN patterns |
+| `SecretsManagerArn`, `CloudWatchLogsArn`, `KMSKeyArn` | Security patterns | Secrets Manager, CloudWatch Logs, and KMS ARN patterns |
+| `CrossAccountRoleArn` | `arn:aws:iam::*:role/*` | Cross-account IAM role ARN pattern (required if `EnableCrossAccountAccess` is `true`) |
+
+## Managed Policy Names
+
+Each managed policy name is the policy's name followed by an 8-character segment taken from the nested stack's ID:
+
+```bash
+{PolicyName}-{StackIdSegment}
+```
+
+Example: `KMS-3f9a1c2e`
+
+The segment is the first 8 characters of the UUID in `AWS::StackId`. It is fixed for the life of the stack, so updates don't rename the policies. It differs for each stack, so several roles from this template can coexist in one account. Deleting and recreating the stack changes the segment.
 
 ## Outputs
 
-### S3 Bucket Template Outputs
-
-- `S3BucketName` — S3 bucket name
-- `S3BucketArn` — S3 bucket ARN
-
-### S3 Bucket Policy Template Outputs
-
-- `BucketName` — Bucket name with policy applied
-- `PolicyStatus` — Policy application status (Applied)
+- `RoleArn` — ARN of the created IAM role (exported as `{Environment}-{RoleName}-Arn`)
+- `RoleName` — Name of the created IAM role (exported as `{Environment}-{RoleName}-Name`)
+- `AssumeRoleCommand` — AWS CLI command to assume the role
+- `CloudFormationStackId` — CloudFormation stack ID
+- `DeploymentInfo` — Deployment summary including role, environment, principal, and assume role command
 
 ## Usage
 
-### 1. Upload Templates to S3
+### Deployment
+
+Deploy with the parameter file:
 
 ```bash
-aws s3 cp templates/s3-bucket.yaml s3://your-cfn-bucket/templates/s3-bucket.yaml
-aws s3 cp templates/s3-bucket-policy.yaml s3://your-cfn-bucket/templates/s3-bucket-policy.yaml
+aws cloudformation deploy \
+  --stack-name my-lambda-role \
+  --template-file cloudformation/template.yaml \
+  --parameter-overrides file://cloudformation/parameters.json \
+  --capabilities CAPABILITY_NAMED_IAM
 ```
 
-### 2. Reference from Parent Stack
-
-In your parent/root CloudFormation template:
-
-```yaml
-S3BucketNestedStack:
-  Type: AWS::CloudFormation::Stack
-  Properties:
-    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/s3-bucket.yaml
-    Parameters:
-      ProjectName: !Ref ProjectName
-      BucketBaseName: cfn-bucket
-      environment: !Ref Environment
-      CiSuffix: !Ref CiSuffix
-    Tags:
-      - Key: Environment
-        Value: !Ref Environment
-
-S3PolicyNestedStack:
-  Type: AWS::CloudFormation::Stack
-  DependsOn: S3BucketNestedStack
-  Properties:
-    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/s3-bucket-policy.yaml
-    Parameters:
-      BucketName: !GetAtt S3BucketNestedStack.Outputs.S3BucketName
-      ProjectName: ""
-      BucketBaseName: cfn-bucket
-      environment: !Ref Environment
-      CiSuffix: !Ref CiSuffix
-    Tags:
-      - Key: Environment
-        Value: !Ref Environment
-
-Outputs:
-  BucketName:
-    Value: !GetAtt S3BucketNestedStack.Outputs.S3BucketName
-  BucketArn:
-    Value: !GetAtt S3BucketNestedStack.Outputs.S3BucketArn
-```
-
-### 3. Deploy Using AWS CLI
-
-#### Option A: Deploy Bucket Only
-
-```bash
-# Development (without CI prefix)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/dev.json
-
-# Staging (without CI prefix)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-stag \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/staging.json
-
-# Production (without CI prefix)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-prod \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/prod.json
-```
-
-#### Option B: Deploy Bucket + Policy (Recommended)
-
-```bash
-# Deploy bucket first
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/dev.json
-
-# Wait for bucket to be created
-aws cloudformation wait stack-create-complete --stack-name cfn-s3-bucket-dev
-
-# Get the bucket name from stack outputs
-BUCKET_NAME=$(aws cloudformation describe-stacks \
-  --stack-name cfn-s3-bucket-dev \
-  --query 'Stacks[0].Outputs[?OutputKey==`S3BucketName`].OutputValue' \
-  --output text)
-
-#### Using Integrated Mode (with bucket template parameters)
+Or pass parameters inline:
 
 ```bash
 aws cloudformation create-stack \
-  --stack-name cfn-s3-policy-dev \
-  --template-body file://templates/s3-bucket-policy.yaml \
-  --parameters file://parameters/policy-dev.json
-```
-
-#### Using Generic Mode (standalone with direct bucket name)
-
-```bash
-aws cloudformation create-stack \
-  --stack-name cfn-s3-policy-dev \
-  --template-body file://templates/s3-bucket-policy.yaml \
-  --parameters \
-    ParameterKey=BucketName,ParameterValue=my-existing-bucket \
-    ParameterKey=ProjectName,ParameterValue=""
-```
-
-#### Option C: Deploy with CI Suffix
-
-```bash
-# Development with CI suffix (e.g., for GitLab CI)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev-ci \
-  --template-body file://templates/s3-bucket.yaml \
+  --stack-name my-lambda-role \
+  --template-body file://cloudformation/template.yaml \
   --parameters \
     ParameterKey=ProjectName,ParameterValue=myproject \
-    ParameterKey=BucketBaseName,ParameterValue=cfn-bucket \
-    ParameterKey=environment,ParameterValue=devl \
-    ParameterKey=CiSuffix,ParameterValue=$CI_PIPELINE_ID
+    ParameterKey=RoleName,ParameterValue=lambda-executor \
+    ParameterKey=Environment,ParameterValue=devl \
+    ParameterKey=AssumeRolePrincipal,ParameterValue=lambda.amazonaws.com \
+    ParameterKey=EnableLambdaPolicy,ParameterValue=true \
+    ParameterKey=EnableLambdaBasicExecutionPolicy,ParameterValue=true \
+    ParameterKey=EnableCloudWatchPolicy,ParameterValue=true \
+  --capabilities CAPABILITY_NAMED_IAM
 ```
 
-## Bucket Naming Convention
-
-The templates generate bucket names using the following pattern:
-
-**Without CI Suffix:**
+### Example: Data Pipeline Role (S3 + Glue + Athena)
 
 ```bash
-{ProjectName}-{BucketBaseName}-{AccountId}-{Environment}-{Region}
+aws cloudformation create-stack \
+  --stack-name my-data-pipeline-role \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myproject \
+    ParameterKey=RoleName,ParameterValue=data-pipeline \
+    ParameterKey=Environment,ParameterValue=prod \
+    ParameterKey=AssumeRolePrincipal,ParameterValue=glue.amazonaws.com \
+    ParameterKey=EnableS3ReadWritePolicy,ParameterValue=true \
+    ParameterKey=EnableGluePolicy,ParameterValue=true \
+    ParameterKey=EnableAthenaPolicy,ParameterValue=true \
+    ParameterKey=S3BucketArn,ParameterValue=arn:aws:s3:::my-data-bucket \
+  --capabilities CAPABILITY_NAMED_IAM
 ```
 
-Example: `myproject-cfn-bucket-123456789012-devl-us-east-1`
-
-**With CI Suffix:**
+### Example: Role Reading SSM Parameters
 
 ```bash
-{ProjectName}-{BucketBaseName}-{AccountId}-{Environment}-{Region}-{CiSuffix}
+aws cloudformation create-stack \
+  --stack-name my-ssm-reader-role \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myproject \
+    ParameterKey=RoleName,ParameterValue=config-reader \
+    ParameterKey=RoleDescription,ParameterValue="Reads myproject configuration from SSM Parameter Store" \
+    ParameterKey=Environment,ParameterValue=devl \
+    ParameterKey=AssumeRolePrincipal,ParameterValue=lambda.amazonaws.com \
+    ParameterKey=EnableSSMParameterPolicy,ParameterValue=true \
+  --capabilities CAPABILITY_NAMED_IAM
 ```
 
-Example: `myproject-cfn-bucket-123456789012-devl-us-east-1-pipeline-12345`
+### Example: CI Deployment with CI Suffix
+
+```bash
+aws cloudformation create-stack \
+  --stack-name my-role-ci \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myproject \
+    ParameterKey=RoleName,ParameterValue=lambda-executor \
+    ParameterKey=Environment,ParameterValue=devl \
+    ParameterKey=CiSuffix,ParameterValue=$CI_PIPELINE_ID \
+    ParameterKey=EnableLambdaPolicy,ParameterValue=true \
+  --capabilities CAPABILITY_NAMED_IAM
+```
+
+### Stack Update
+
+```bash
+aws cloudformation update-stack \
+  --stack-name my-lambda-role \
+  --template-body file://cloudformation/template.yaml \
+  --parameters \
+    ParameterKey=ProjectName,ParameterValue=myproject \
+    ParameterKey=RoleName,ParameterValue=lambda-executor \
+    ParameterKey=Environment,ParameterValue=devl \
+    ParameterKey=AssumeRolePrincipal,ParameterValue=lambda.amazonaws.com \
+    ParameterKey=EnableCloudWatchPolicy,ParameterValue=true \
+  --capabilities CAPABILITY_NAMED_IAM
+```
+
+### Validate
+
+```bash
+aws cloudformation validate-template --template-body file://cloudformation/template.yaml
+cfn-lint cloudformation/template.yaml
+```
+
+### Using as a Nested Stack
+
+Upload the template, then reference it from a parent stack:
+
+```bash
+aws s3 cp cloudformation/template.yaml s3://your-cfn-bucket/templates/iam-role.yaml
+```
+
+```yaml
+IAMRoleNestedStack:
+  Type: AWS::CloudFormation::Stack
+  Properties:
+    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/iam-role.yaml
+    Parameters:
+      ProjectName: myproject
+      RoleName: lambda-executor
+      Environment: devl
+      EnableSSMParameterPolicy: 'true'
+    Tags:
+      - Key: Environment
+        Value: devl
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt IAMRoleNestedStack.Outputs.RoleArn
+```
+
+## Role Naming Convention
+
+**Without CI suffix:**
+
+```bash
+{ProjectName}-{RoleName}-{Environment}-{Region}
+```
+
+Example: `myproject-lambda-executor-devl-us-east-1`
+
+**With CI suffix:**
+
+```bash
+{ProjectName}-{RoleName}-{Environment}-{Region}-{CiSuffix}
+```
+
+Example: `myproject-lambda-executor-devl-us-east-1-pipeline-12345`
 
 ## Best Practices Implemented
 
-- ✅ Versioning enabled by default
-- ✅ Public access blocked by default
-- ✅ Smart bucket naming with project prefix, account ID, environment, and region
-- ✅ Optional CI suffix support for unique deployments
-- ✅ Optional policy enforcement (encryption and secure transport)
-- ✅ Export values for cross-stack references
+- ✅ Principle of least privilege with conditional managed policies
+- ✅ Parameterized role naming with project prefix, environment, and region
+- ✅ Optional CI suffix support for unique role identification in testing
+- ✅ Optional role description, with the original default kept when unset
+- ✅ Resource ARN parameters for fine-grained access control
+- ✅ CloudFormation exports for cross-stack references
+- ✅ Organized policy categories (data pipeline, AI/ML, Bedrock, Parameter Store, compute, messaging, security, observability)
+- ✅ Metadata documentation within CloudFormation template
 
 ## License
 
